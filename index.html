@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; img-src 'self' file: data: blob:; style-src 'self' 'unsafe-inline'">
+  <title>PCB Analyzer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <div id="canvas-wrap">
+      <div id="tabbar"></div>
+      <canvas id="canvas"></canvas>
+      <div id="empty">
+        <p>No project open.</p>
+        <div class="row"><button id="empty-open">Open project…</button> <button id="empty-new">New project…</button></div>
+        <p class="hint" id="empty-hint">Create a project with File → New project, or from the command line:<br><code>pcba init &lt;folder&gt; --top top.jpg --bottom bottom.jpg</code></p>
+      </div>
+      <div id="toast"></div>
+      <div id="new-dialog" class="modal"><div class="modal-box" id="new-box"></div></div>
+      <div id="open-dialog" class="modal">
+        <div class="modal-box">
+          <div class="row between"><h2>Open project</h2><button id="od-close" title="Esc">×</button></div>
+          <div class="small muted" id="od-hint">Projects found in projects/ and examples/:</div>
+          <div id="od-list"></div>
+          <div class="small muted" style="margin-top:10px" id="od-hint2">Or enter the full path of a project folder (the one with project.json):</div>
+          <div class="row">
+            <input id="od-path" placeholder="E:\boards\my-board" style="flex:1">
+            <button id="od-open">Open</button>
+            <button id="od-browse">Browse…</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <aside id="panel">
+      <section>
+        <div class="row between"><h2 id="proj-name">PCB Analyzer</h2>
+          <span class="hdr-btns"><button id="btn-export" title="Export, convert, check">Export ▾</button> <button id="btn-settings" title="Settings and presets (,)">⚙</button> <button id="btn-file" title="New / open / close project, import">File ▾</button></span></div>
+        <div id="menu-export" class="menu"></div>
+        <div id="menu-file" class="menu"></div>
+        <div class="muted small" id="save-state">–</div>
+      </section>
+      <section>
+        <h3>Tools</h3>
+        <div class="tools" id="tools">
+          <button data-tool="select" title="S / Esc">Select <kbd>S</kbd></button>
+          <button data-tool="measure" title="M">Measure <kbd>M</kbd></button>
+          <button data-tool="via" title="V">Via <kbd>V</kbd></button>
+          <button data-tool="tht" title="T">THT pad <kbd>T</kbd></button>
+          <button data-tool="smd" title="P">SMD pad <kbd>P</kbd></button>
+          <button data-tool="test" title="O">Test pad <kbd>O</kbd></button>
+          <button data-tool="trace" title="W">Trace <kbd>W</kbd></button>
+          <button data-tool="zone" title="K">Copper fill <kbd>K</kbd></button>
+          <button data-tool="sparkgap" title="G">Spark gap <kbd>G</kbd></button>
+          <button data-tool="text" title="X">Text <kbd>X</kbd></button>
+          <button data-tool="silkline" title="L">Silk line <kbd>L</kbd></button>
+          <button data-tool="cut" title="U">Outline / cutout <kbd>U</kbd></button>
+          <button id="btn-generator" title="A: rows, matrices, IC footprints">Array / IC… <kbd>A</kbd></button>
+        </div>
+        <div class="small muted" id="tool-size"></div>
+        <div id="tool-options"></div>
+      </section>
+      <section>
+        <h3>Grid <span class="muted small">(Q: show · Shift+Q: snap)</span></h3>
+        <div id="grid"></div>
+      </section>
+      <section>
+        <h3>Scale</h3>
+        <div id="scale"></div>
+      </section>
+      <section>
+        <h3>Layers <span class="muted small">(Tab: active side)</span></h3>
+        <div id="layers"></div>
+        <div class="row"><button id="btn-image" title="I: move / rotate / mirror / scale the photos against each other, crop the board">Photo editor… <kbd>I</kbd></button></div>
+      </section>
+      <section id="sel-section">
+        <h3>Selection</h3>
+        <div id="selection" class="muted small">Nothing selected.</div>
+      </section>
+      <section>
+        <h3>Review</h3>
+        <div id="stats" class="small"></div>
+        <div class="row">
+          <button id="btn-next" title=".">Next unreviewed <kbd>.</kbd></button>
+          <button id="btn-accept-all">Mark all reviewed</button>
+        </div>
+      </section>
+      <section>
+        <h3>Components</h3>
+        <div id="components"></div>
+        <div class="row"><input id="new-comp" placeholder="e.g. U1"><button id="btn-add-comp">Add</button></div>
+      </section>
+      <section>
+        <details>
+          <summary>Keyboard &amp; mouse</summary>
+          <table class="keys small">
+            <tr><td>Wheel</td><td>zoom</td></tr>
+            <tr><td>Middle button / Space+drag / right drag</td><td>pan</td></tr>
+            <tr><td>Shift+wheel</td><td>tool size</td></tr>
+            <tr><td>Tab</td><td>active side (top / bottom)</td></tr>
+            <tr><td>1 / 2</td><td>top / bottom photo on/off</td></tr>
+            <tr><td>[ / ]</td><td>active photo opacity</td></tr>
+            <tr><td>Click / Shift+click</td><td>select / add (order = pin order)</td></tr>
+            <tr><td>Drag on empty space</td><td>box select</td></tr>
+            <tr><td>Blue squares</td><td>drag vertices (double-click: delete)</td></tr>
+            <tr><td>Orange diamonds (fill)</td><td>drag: bend into an arc · double-click: straight · Ctrl+click: new vertex</td></tr>
+            <tr><td>C (fill tool)</td><td>arc segments on/off</td></tr>
+            <tr><td>Del</td><td>delete</td></tr>
+            <tr><td>Enter</td><td>mark reviewed / finish trace or fill</td></tr>
+            <tr><td>Double-click / right-click</td><td>finish trace or fill</td></tr>
+            <tr><td>Backspace (while drawing)</td><td>remove last point</td></tr>
+            <tr><td>Ctrl (while drawing)</td><td>45° angles (free bend mode)</td></tr>
+            <tr><td>B</td><td>bend mode: free / 90° / 2×45°</td></tr>
+            <tr><td>F</td><td>flip the corner of the routed segment</td></tr>
+            <tr><td>Q / Shift+Q</td><td>helper grid on/off / grid snap on/off</td></tr>
+            <tr><td>I</td><td>photo editor (move, rotate, mirror, crop photos)</td></tr>
+            <tr><td>Arrows (photo editor)</td><td>nudge the photo 1 px (Shift: 10 px)</td></tr>
+            <tr><td>Alt</td><td>no snapping (objects and grid)</td></tr>
+            <tr><td>R</td><td>rotate pad / text 90°</td></tr>
+            <tr><td>A</td><td>array / IC / BGA generator</td></tr>
+            <tr><td>U</td><td>board outline / cutout</td></tr>
+            <tr><td>,</td><td>settings &amp; presets</td></tr>
+            <tr><td>H</td><td>fit view</td></tr>
+            <tr><td>. (dot)</td><td>next unreviewed item</td></tr>
+            <tr><td>Ctrl+Z / Ctrl+Y</td><td>undo / redo</td></tr>
+            <tr><td>Ctrl+O</td><td>open project (new tab)</td></tr>
+            <tr><td>Middle click on a tab</td><td>close the tab</td></tr>
+          </table>
+        </details>
+      </section>
+    </aside>
+    <div id="status">
+      <span id="st-side"></span><span id="st-tool"></span><span id="st-pos"></span><span id="st-hover"></span><span id="st-msg"></span>
+    </div>
+  </div>
+  <script src="renderer.js"></script>
+</body>
+</html>
