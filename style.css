@@ -82,3 +82,4 @@ table.presets td { padding: 2px 3px; } table.presets input { width: 100%; } tabl
 pre.out { white-space: pre-wrap; font-size: 11px; max-height: 420px; overflow: auto; background: #17191d; padding: 6px; border-radius: 4px; }
 .compform { margin-top: 8px; padding: 6px; border: 1px solid #5a4a78; border-radius: 4px; background: #2a2433; }
 .compform .props { margin-top: 4px; }
+#prop-win .fwin-body { max-height: 75vh; }
