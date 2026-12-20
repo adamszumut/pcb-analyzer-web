@@ -10,6 +10,21 @@ html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); f
 #topmenu { position: relative; flex: none; display: flex; align-items: center; gap: 4px; padding: 0 4px 0 8px; border-left: 1px solid var(--line); }
 #topmenu > button { padding: 1px 8px; font-size: 12px; }
 #topmenu .menu { top: 27px; right: 4px; }
+#search-wrap { position: relative; display: flex; align-items: center; gap: 2px; margin-right: 4px; }
+#search { width: 200px; height: 20px; padding: 1px 6px; font-size: 12px; transition: width 0.12s; }
+#search:focus { width: 280px; }
+#btn-searchbox { padding: 1px 5px; font-size: 12px; } #btn-searchbox.active { color: #ff7ae6; border-color: #ff7ae6; }
+#search-list { position: absolute; top: 25px; right: 0; z-index: 40; display: none; width: 420px; max-height: 60vh; overflow-y: auto;
+  background: var(--panel, #23262c); border: 1px solid var(--line); border-radius: 4px; box-shadow: 0 6px 18px rgba(0,0,0,0.45); }
+#search-list .sitem { display: flex; align-items: baseline; gap: 6px; padding: 3px 8px; cursor: pointer; white-space: nowrap; }
+#search-list .sitem.active, #search-list .sitem:hover { background: #3a3f48; }
+#search-list .skind { flex: none; width: 38px; font-size: 10px; text-transform: uppercase; color: var(--muted); }
+#search-list .slabel { flex: none; font-weight: 600; max-width: 160px; overflow: hidden; text-overflow: ellipsis; }
+#search-list .sdetail { flex: 1; min-width: 0; color: var(--muted); font-size: 11px; overflow: hidden; text-overflow: ellipsis; }
+#search-list .sfoot { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 4px 8px; border-top: 1px solid var(--line);
+  font-size: 11px; color: var(--muted); position: sticky; bottom: 0; background: var(--panel, #23262c); }
+#search-list .sfoot button { font-size: 11px; padding: 1px 6px; }
+#search-list .sempty { padding: 6px 8px; color: var(--muted); font-size: 12px; white-space: normal; }
 #btn-panel { min-width: 28px; }
 .tab { display: flex; align-items: center; gap: 6px; padding: 0 4px 0 10px; max-width: 220px; background: #24272d; border: 1px solid var(--line);
   border-bottom: none; border-radius: 5px 5px 0 0; color: var(--muted); cursor: pointer; white-space: nowrap; font-size: 12px; }

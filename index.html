@@ -11,6 +11,11 @@
     <div id="tabbar">
       <div id="tabs"></div>
       <div id="topmenu">
+        <div id="search-wrap">
+          <input id="search" type="search" placeholder="Search part, net, pin, via… (Ctrl+F)" autocomplete="off" spellcheck="false">
+          <button id="btn-searchbox" title="Frame the found item with a highlight box">▣</button>
+          <div id="search-list"></div>
+        </div>
         <button id="btn-resistor" title="Resistor colour code / SMD code (J)">Ω Resistor</button>
         <button id="btn-export" title="Export, convert, check">Export ▾</button>
         <button id="btn-settings" title="Settings and presets (,)">⚙</button>
@@ -99,6 +104,11 @@
         <h3>Components</h3>
         <div id="components"></div>
         <div class="row"><input id="new-comp" placeholder="e.g. U1"><button id="btn-add-comp">Add</button></div>
+      </section>
+      <section>
+        <h3>Blocks <span class="muted small">(sub-circuits)</span></h3>
+        <div id="blocks"></div>
+        <div class="row"><input id="new-block" placeholder="name for the selected parts"><button id="btn-add-block" title="Keep the parts of the current selection as a block (pcba block)">Save selection</button></div>
       </section>
       <section>
         <details>
