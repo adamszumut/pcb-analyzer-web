@@ -8,8 +8,19 @@
 </head>
 <body>
   <div id="app">
+    <div id="tabbar">
+      <div id="tabs"></div>
+      <div id="topmenu">
+        <button id="btn-resistor" title="Resistor colour code / SMD code (J)">Ω Resistor</button>
+        <button id="btn-export" title="Export, convert, check">Export ▾</button>
+        <button id="btn-settings" title="Settings and presets (,)">⚙</button>
+        <button id="btn-file" title="New / open / close project, import">File ▾</button>
+        <button id="btn-panel" title="Show / hide the right-hand panel (N)">▴</button>
+        <div id="menu-export" class="menu"></div>
+        <div id="menu-file" class="menu"></div>
+      </div>
+    </div>
     <div id="canvas-wrap">
-      <div id="tabbar"></div>
       <canvas id="canvas"></canvas>
       <div id="empty">
         <p>No project open.</p>
@@ -32,12 +43,10 @@
         </div>
       </div>
     </div>
+    <aside id="rdock"></aside>
     <aside id="panel">
       <section>
-        <div class="row between"><h2 id="proj-name">PCB Analyzer</h2>
-          <span class="hdr-btns"><button id="btn-export" title="Export, convert, check">Export ▾</button> <button id="btn-settings" title="Settings and presets (,)">⚙</button> <button id="btn-file" title="New / open / close project, import">File ▾</button></span></div>
-        <div id="menu-export" class="menu"></div>
-        <div id="menu-file" class="menu"></div>
+        <div class="row between"><h2 id="proj-name">PCB Analyzer</h2></div>
         <div class="muted small" id="save-state">–</div>
       </section>
       <section>
@@ -121,6 +130,8 @@
             <tr><td>A</td><td>array / IC / BGA generator</td></tr>
             <tr><td>U</td><td>board outline / cutout</td></tr>
             <tr><td>,</td><td>settings &amp; presets</td></tr>
+            <tr><td>N</td><td>right-hand panel on/off</td></tr>
+            <tr><td>J</td><td>resistor colour / SMD code panel</td></tr>
             <tr><td>H</td><td>fit view</td></tr>
             <tr><td>. (dot)</td><td>next unreviewed item</td></tr>
             <tr><td>Ctrl+Z / Ctrl+Y</td><td>undo / redo</td></tr>
