@@ -43,8 +43,15 @@ You choose this in **File → New project… → Save**:
   The browser may ask for permission to the folder again after a restart.
 - **In this browser**: no folder is needed, but the project exists only in this browser on this computer.
 
-> ⚠ **Clearing the browser's site data deletes the projects stored in the browser**, and there is no button to download
-> such a project as a whole (only its exports). The browser may also remove them by itself when the disk is nearly full. Use a folder for work you want to keep.
+**Open project…** shows two buttons next to each project kept in the browser:
+
+- **⬇ ZIP** downloads the whole project (`project.json`, photos, exports). Unpack it and open the folder with
+  **Open folder…** in Chrome / Edge to continue there;
+- **Delete** removes it from the browser for good. For a sample the button is called **Reset**: your copy is deleted and
+  the sample is loaded fresh the next time you open it.
+
+> ⚠ **Clearing the browser's site data deletes the projects stored in the browser**, and the browser may also remove them
+> by itself when the disk is nearly full. Download the ZIP now and then, or use a folder for work you want to keep.
 
 Changes are saved automatically about 2 seconds after you stop editing; the state is shown under the project name.
 
@@ -90,7 +97,7 @@ so these are missing here:
 | --- | --- |
 | **Automatic alignment** of the bottom photo from the drill holes, and the correction of scanner distortion | Align it by hand in the Photo editor (**I**) |
 | **AutoGen** – automatic detection of vias, pads, traces and copper fills | Draw them; the generator (**A**) and footprints (**E**) save the most time |
-| **History / versions** – going back to earlier saved states | Ctrl+Z while the project is open; with a folder project, copy `project.json` now and then |
+| **History / versions** – going back to earlier saved states | Ctrl+Z while the project is open; keep copies: **⬇ ZIP**, or `project.json` of a folder project |
 | **Block netlist** export (ports and internal nets of a block) | The Blocks panel itself works; export the whole netlist |
 | **Your own device library** (*＋ My library*) | The built-in devices work, and pin names can be typed for each part |
 | The **`pcba` command line** and working on the board with Claude Code from inside the page | – |
@@ -104,8 +111,7 @@ Other limits:
 - No accounts, no sync between computers and no working together on one project.
 - A project folder that another program changes is reloaded within about 2 seconds, but do not edit it in two places at
   the same time: here the last save wins.
-- Projects in the browser's storage cannot be deleted one by one from the app; only clearing the site data removes them,
-  and that removes **all** of them.
+- A downloaded ZIP cannot be loaded back directly: unpack it and open it as a folder (Chrome / Edge).
 
 ## Keyboard and mouse
 
@@ -126,8 +132,7 @@ Other limits:
 - **No “Open folder…” button**: this browser cannot work with folders; use Chrome or Edge on a computer.
 - **Sizes are only in px**: the scale is not set yet – see step 4 above.
 - **The photo does not appear**: save it as JPG or PNG; most browsers cannot show TIFF.
-- **A sample is messed up**: undo with Ctrl+Z. The sample is loaded fresh only after the site data is cleared, which
-  also deletes your own projects in the browser's storage.
+- **A sample is messed up**: undo with Ctrl+Z, or press **Reset** next to it in *Open project…*.
 
 Found a bug? Open an [issue](https://github.com/adamszumut/pcb-analyzer-web/issues).
 

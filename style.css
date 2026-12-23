@@ -69,6 +69,8 @@ kbd { font-size: 10px; color: var(--muted); border: 1px solid #4a505b; border-ra
 .modal { position: absolute; inset: 0; background: rgba(0,0,0,.55); display: none; align-items: center; justify-content: center; z-index: 10; }
 .modal-box { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; width: min(720px, 92%); max-height: 80%; overflow: auto; }
 #od-list { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
+.od-row { display: flex; gap: 4px; }
+.od-row .od-item { flex: 1; min-width: 0; }
 .od-item { text-align: left; font-family: Consolas, monospace; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* floating tool windows */
 .fwin { position: absolute; z-index: 20; display: none; flex-direction: column; min-width: 260px; max-height: calc(100% - 20px);
