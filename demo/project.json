@@ -1,0 +1,820 @@
+{
+ "format": "pcb-analyzer",
+ "version": 4,
+ "meta": {
+  "name": "synthetic example",
+  "mmPerPx": 0.1,
+  "alignment": {
+   "flip": "h",
+   "H": [
+    [
+     0.96995253,
+     0.04248387,
+     -21.75335535
+    ],
+    [
+     -0.04233805,
+     0.97003695,
+     44.95078161
+    ],
+    [
+     -1e-7,
+     2.3e-7,
+     1
+    ]
+   ],
+   "matched": 15,
+   "rms_px": 0.02
+  },
+  "bottomRaw": "bottom.raw.png",
+  "calibration": "100.0px = 10.0mm"
+ },
+ "layers": [
+  {
+   "id": "top",
+   "side": "top",
+   "image": "top.png",
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "bottom",
+   "side": "bottom",
+   "image": "bottom.png",
+   "visible": true,
+   "opacity": 0.5
+  }
+ ],
+ "pads": [
+  {
+   "id": "P1",
+   "kind": "via",
+   "side": "both",
+   "x": 900,
+   "y": 680,
+   "r": 7,
+   "drill": 3.5,
+   "component": null,
+   "pin": null,
+   "net": null,
+   "source": "auto",
+   "reviewed": false,
+   "confidence": 0.9
+  },
+  {
+   "id": "P2",
+   "kind": "tht",
+   "side": "both",
+   "x": 800,
+   "y": 680,
+   "r": 9,
+   "drill": 5.5,
+   "component": null,
+   "pin": null,
+   "net": null,
+   "source": "auto",
+   "reviewed": false,
+   "confidence": 0.9
+  },
+  {
+   "id": "P3",
+   "kind": "via",
+   "side": "both",
+   "x": 300,
+   "y": 600,
+   "r": 6.5,
+   "drill": 3.5,
+   "component": null,
+   "pin": null,
+   "net": null,
+   "source": "auto",
+   "reviewed": false,
+   "confidence": 0.9
+  },
+  {
+   "id": "P4",
+   "kind": "via",
+   "side": "both",
+   "x": 700,
+   "y": 500,
+   "r": 6.5,
+   "drill": 3.5,
+   "component": null,
+   "pin": null,
+   "net": null,
+   "source": "auto",
+   "reviewed": false,
+   "confidence": 0.9
+  },
+  {
+   "id": "P5",
+   "kind": "tht",
+   "side": "both",
+   "x": 550,
+   "y": 450,
+   "r": 11.5,
+   "drill": 5.5,
+   "component": null,
+   "pin": null,
+   "net": null,
+   "source": "auto",
+   "reviewed": false,
+   "confidence": 0.9
+  },
+  {
+   "id": "P6",
+   "kind": "tht",
+   "side": "both",
+   "x": 500,
+   "y": 450,
+   "r": 11.5,
+   "drill": 5.5,
+   "component": null,
+   "pin": null,
+   "net": null,
+   "source": "auto",
+   "reviewed": false,
+   "confidence": 0.9
+  },
+  {
+   "id": "P7",
+   "kind": "tht",
+   "side": "both",
+   "x": 450,
+   "y": 450,
+   "r": 11.5,
+   "drill": 5.5,
+   "component": null,
+   "pin": null,
+   "net": null,
+   "source": "auto",
+   "reviewed": false,
+   "confidence": 0.9
+  },
+  {
+   "id": "P8",
+   "kind": "tht",
+   "side": "both",
+   "x": 400,
+   "y": 450,
+   "r": 11.5,
+   "drill": 5.5,
+   "component": null,
+   "pin": null,
+   "net": null,
+   "source": "auto",
+   "reviewed": false,
+   "confidence": 0.9
+  },
+  {
+   "id": "P9",
+   "kind": "tht",
+   "side": "both",
+   "x": 150,
+   "y": 400,
+   "r": 11.5,
+   "drill": 5.5,
+   "component": "J1",
+   "pin": "3",
+   "net": null,
+   "source": "auto",
+   "reviewed": false,
+   "confidence": 0.9
+  },
+  {
+   "id": "P10",
+   "kind": "tht",
+   "side": "both",
+   "x": 150,
+   "y": 350,
+   "r": 11.5,
+   "drill": 5.5,
+   "component": "J1",
+   "pin": "2",
+   "net": null,
+   "source": "auto",
+   "reviewed": false,
+   "confidence": 0.9
+  },
+  {
+   "id": "P11",
+   "kind": "tht",
+   "side": "both",
+   "x": 550,
+   "y": 300,
+   "r": 11.5,
+   "drill": 5.5,
+   "component": null,
+   "pin": null,
+   "net": null,
+   "source": "auto",
+   "reviewed": false,
+   "confidence": 0.9
+  },
+  {
+   "id": "P12",
+   "kind": "tht",
+   "side": "both",
+   "x": 500,
+   "y": 300,
+   "r": 11.5,
+   "drill": 5.5,
+   "component": null,
+   "pin": null,
+   "net": null,
+   "source": "auto",
+   "reviewed": false,
+   "confidence": 0.9
+  },
+  {
+   "id": "P13",
+   "kind": "tht",
+   "side": "both",
+   "x": 450,
+   "y": 300,
+   "r": 11.5,
+   "drill": 5.5,
+   "component": null,
+   "pin": null,
+   "net": null,
+   "source": "auto",
+   "reviewed": false,
+   "confidence": 0.9
+  },
+  {
+   "id": "P14",
+   "kind": "tht",
+   "side": "both",
+   "x": 400,
+   "y": 300,
+   "r": 11.5,
+   "drill": 5.5,
+   "component": null,
+   "pin": null,
+   "net": null,
+   "source": "auto",
+   "reviewed": false,
+   "confidence": 0.9
+  },
+  {
+   "id": "P15",
+   "kind": "tht",
+   "side": "both",
+   "x": 150,
+   "y": 300,
+   "r": 11.5,
+   "drill": 5.5,
+   "component": "J1",
+   "pin": "1",
+   "net": null,
+   "source": "auto",
+   "reviewed": false,
+   "confidence": 0.9
+  },
+  {
+   "id": "P16",
+   "kind": "smd",
+   "side": "top",
+   "x": 850,
+   "y": 300,
+   "w": 28,
+   "h": 20,
+   "angle": -90,
+   "component": "R1",
+   "pin": "2",
+   "net": null,
+   "source": "auto",
+   "reviewed": false,
+   "confidence": 1
+  },
+  {
+   "id": "P17",
+   "kind": "smd",
+   "side": "top",
+   "x": 800,
+   "y": 300,
+   "w": 28,
+   "h": 20,
+   "angle": -90,
+   "component": "R1",
+   "pin": "1",
+   "net": null,
+   "source": "auto",
+   "reviewed": false,
+   "confidence": 1
+  }
+ ],
+ "traces": [
+  {
+   "id": "T19",
+   "side": "top",
+   "width": 7.6,
+   "points": [
+    [
+     797,
+     250
+    ],
+    [
+     402,
+     251
+    ]
+   ],
+   "net": null,
+   "source": "auto",
+   "reviewed": false
+  },
+  {
+   "id": "T20",
+   "side": "top",
+   "width": 7.6,
+   "points": [
+    [
+     799,
+     252
+    ],
+    [
+     800,
+     300
+    ]
+   ],
+   "net": null,
+   "source": "auto",
+   "reviewed": false
+  },
+  {
+   "id": "T21",
+   "side": "top",
+   "width": 7.6,
+   "points": [
+    [
+     400,
+     253
+    ],
+    [
+     400,
+     300
+    ]
+   ],
+   "net": null,
+   "source": "auto",
+   "reviewed": false
+  },
+  {
+   "id": "T22",
+   "side": "top",
+   "width": 7.6,
+   "points": [
+    [
+     150,
+     300
+    ],
+    [
+     400,
+     300
+    ]
+   ],
+   "net": null,
+   "source": "auto",
+   "reviewed": false
+  },
+  {
+   "id": "T23",
+   "side": "top",
+   "width": 7.6,
+   "points": [
+    [
+     850,
+     300
+    ],
+    [
+     850,
+     497
+    ],
+    [
+     847,
+     500
+    ],
+    [
+     700,
+     500
+    ]
+   ],
+   "net": null,
+   "source": "auto",
+   "reviewed": false
+  },
+  {
+   "id": "T24",
+   "side": "top",
+   "width": 7.6,
+   "points": [
+    [
+     400,
+     450
+    ],
+    [
+     400,
+     598
+    ]
+   ],
+   "net": null,
+   "source": "auto",
+   "reviewed": false
+  },
+  {
+   "id": "T25",
+   "side": "top",
+   "width": 7.6,
+   "points": [
+    [
+     399,
+     599
+    ],
+    [
+     300,
+     600
+    ]
+   ],
+   "net": null,
+   "source": "auto",
+   "reviewed": false
+  },
+  {
+   "id": "T26",
+   "side": "top",
+   "width": 7.6,
+   "points": [
+    [
+     401,
+     599
+    ],
+    [
+     698,
+     601
+    ]
+   ],
+   "net": null,
+   "source": "auto",
+   "reviewed": false
+  },
+  {
+   "id": "T27",
+   "side": "top",
+   "width": 7.6,
+   "points": [
+    [
+     699,
+     602
+    ],
+    [
+     699,
+     626
+    ]
+   ],
+   "net": null,
+   "source": "auto",
+   "reviewed": false
+  },
+  {
+   "id": "T28",
+   "side": "bottom",
+   "width": 7.6,
+   "points": [
+    [
+     150,
+     350
+    ],
+    [
+     248,
+     351
+    ]
+   ],
+   "net": null,
+   "source": "auto",
+   "reviewed": false
+  },
+  {
+   "id": "T29",
+   "side": "bottom",
+   "width": 7.6,
+   "points": [
+    [
+     249,
+     352
+    ],
+    [
+     250,
+     517
+    ]
+   ],
+   "net": null,
+   "source": "auto",
+   "reviewed": false
+  },
+  {
+   "id": "T30",
+   "side": "bottom",
+   "width": 7.6,
+   "points": [
+    [
+     150,
+     400
+    ],
+    [
+     150,
+     597
+    ]
+   ],
+   "net": null,
+   "source": "auto",
+   "reviewed": false
+  },
+  {
+   "id": "T31",
+   "side": "bottom",
+   "width": 7.6,
+   "points": [
+    [
+     500,
+     450
+    ],
+    [
+     500,
+     517
+    ],
+    [
+     497,
+     520
+    ],
+    [
+     253,
+     520
+    ],
+    [
+     251,
+     518
+    ]
+   ],
+   "net": null,
+   "source": "auto",
+   "reviewed": false
+  },
+  {
+   "id": "T32",
+   "side": "bottom",
+   "width": 7.6,
+   "points": [
+    [
+     550,
+     450
+    ],
+    [
+     550,
+     497
+    ]
+   ],
+   "net": null,
+   "source": "auto",
+   "reviewed": false
+  },
+  {
+   "id": "T33",
+   "side": "bottom",
+   "width": 7.6,
+   "points": [
+    [
+     551,
+     498
+    ],
+    [
+     553,
+     500
+    ],
+    [
+     700,
+     500
+    ]
+   ],
+   "net": null,
+   "source": "auto",
+   "reviewed": false
+  },
+  {
+   "id": "T34",
+   "side": "bottom",
+   "width": 7.6,
+   "points": [
+    [
+     151,
+     598
+    ],
+    [
+     153,
+     600
+    ],
+    [
+     300,
+     600
+    ]
+   ],
+   "net": null,
+   "source": "auto",
+   "reviewed": false
+  }
+ ],
+ "zones": [
+  {
+   "id": "Z18",
+   "kind": "pour",
+   "side": "top",
+   "points": [
+    [
+     620,
+     631
+    ],
+    [
+     621,
+     730
+    ],
+    [
+     960,
+     729
+    ],
+    [
+     959,
+     630
+    ],
+    [
+     706,
+     630
+    ],
+    [
+     699,
+     626
+    ],
+    [
+     694,
+     630
+    ]
+   ],
+   "holes": [
+    [
+     [
+      799,
+      674
+     ],
+     [
+      803,
+      675
+     ],
+     [
+      806,
+      679
+     ],
+     [
+      805,
+      683
+     ],
+     [
+      801,
+      686
+     ],
+     [
+      797,
+      685
+     ],
+     [
+      794,
+      681
+     ],
+     [
+      795,
+      677
+     ]
+    ],
+    [
+     [
+      900,
+      664
+     ],
+     [
+      907,
+      666
+     ],
+     [
+      915,
+      675
+     ],
+     [
+      915,
+      685
+     ],
+     [
+      914,
+      687
+     ],
+     [
+      907,
+      694
+     ],
+     [
+      900,
+      696
+     ],
+     [
+      893,
+      694
+     ],
+     [
+      885,
+      685
+     ],
+     [
+      885,
+      675
+     ],
+     [
+      886,
+      673
+     ],
+     [
+      893,
+      666
+     ]
+    ]
+   ],
+   "net": null,
+   "source": "auto",
+   "reviewed": false
+  }
+ ],
+ "silk": [],
+ "cuts": [],
+ "components": [
+  {
+   "ref": "R1",
+   "value": null,
+   "footprint": null
+  },
+  {
+   "ref": "J1",
+   "value": null,
+   "footprint": null
+  }
+ ],
+ "rules": {
+  "viaClearanceMm": 0.15,
+  "padClearanceMm": 0.1,
+  "viaOverlap": "block",
+  "padOverlap": "allow",
+  "thtClearanceMm": 0.2,
+  "thtSpacing": "block"
+ },
+ "nextId": 35,
+ "view": {
+  "layers": {
+   "copper-top": {
+    "visible": true,
+    "locked": false
+   },
+   "copper-bottom": {
+    "visible": true,
+    "locked": false
+   },
+   "silk-top": {
+    "visible": true,
+    "locked": false
+   },
+   "silk-bottom": {
+    "visible": true,
+    "locked": false
+   },
+   "outline": {
+    "visible": true,
+    "locked": false
+   },
+   "labels": {
+    "visible": true,
+    "locked": false
+   }
+  },
+  "grid": {
+   "visible": false,
+   "snap": false,
+   "step": 1.27,
+   "unit": "mm",
+   "ox": 0,
+   "oy": 0
+  }
+ },
+ "schematic": {
+  "symbols": {
+   "R1": {
+    "kind": "R"
+   },
+   "J1": {
+    "kind": "conn"
+   }
+  }
+ }
+}
